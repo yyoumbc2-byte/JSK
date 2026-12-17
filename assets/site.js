@@ -60,15 +60,30 @@
     else if(action.startsWith('open.'))openDetail(action.slice(5),target);
     else if(action==='closeDetail')closeDetail();
     else if(action==='nextSlide'||action==='prevSlide'){setSlide(slide+(action==='nextSlide'?1:-1));schedule();}
-    else if(action==='p1.toGallery'){closePopup('p1',false);closePopup('p3',false);activeTab('gal.build');}
-    else if(/^p[13]\.(close|hideToday)$/.test(action)){const [key,method]=action.split('.');closePopup(key,method==='hideToday');}
+    else if(action==='p1.toGallery'){closePopup('p1',false);activeTab('gal.build');}
+    else if(/^p1\.(close|hideToday)$/.test(action)){const [key,method]=action.split('.');closePopup(key,method==='hideToday');}
   });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){if(overlay&&!overlay.hidden){closePopup('p1',false);closePopup('p3',false);}else closeDetail();}
+    if(e.key==='Escape'){if(overlay&&!overlay.hidden){closePopup('p1',false);}else closeDetail();}
   });
   schedule();
   // Re-evaluate the layout if the viewport crosses the original 768px breakpoint.
   const media=matchMedia('(max-width: 767px)');
   function route(){const mobile=document.body.classList.contains('mobile');if(media.matches!==mobile){location.replace((media.matches?'./mobile.html':'./')+location.search+location.hash);}}
   if(media.addEventListener)media.addEventListener('change',route);else media.addListener(route);
+})();
+
+
+// TOP link from the updated Claude design. One shared handler for PC and mobile.
+(() => {
+  const top = document.getElementById('gosa-back-to-top');
+  if (!top) return;
+  const sync = () => { top.hidden = window.scrollY <= 320; };
+  top.addEventListener('click', event => {
+    event.preventDefault();
+    window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+  window.addEventListener('scroll', sync, {passive: true});
+  window.addEventListener('pageshow', sync);
+  sync();
 })();

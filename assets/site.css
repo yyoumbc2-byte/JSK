@@ -17,3 +17,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #8A5A2B;outline-offset:3p
 .mobile .slide-dot{width:10px;height:10px}
 .mobile .slide-dot[aria-pressed="true"]{width:24px}
 @media(max-width:767px){.popup-overlay{align-content:start;align-items:start;padding:16px 12px;gap:10px}.popup-card{flex:1 1 100%;max-width:456px}.mobile{overflow-wrap:break-word}}
+
+
+/* Updated Claude TOP button, shown only when the visitor scrolls. */
+#gosa-back-to-top[hidden], body.modal-open #gosa-back-to-top { display:none !important; }
+#gosa-back-to-top { box-sizing:border-box; }
+#gosa-back-to-top:focus-visible { outline:3px solid #8A5A2B; outline-offset:3px; }
+@media(max-width:767px){#gosa-back-to-top{bottom:max(20px,env(safe-area-inset-bottom)) !important}}
+/* Only the reservation popup remains; keep its original centered alignment. */
+.popup-card>[role="dialog"] { margin-inline:auto; }
+@media(max-width:767px){.popup-overlay{align-content:safe center}}
